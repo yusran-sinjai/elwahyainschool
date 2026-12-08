@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Resmi & PPDB Online Sekolah</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+            },
+            sunshine: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Animasi Skeleton & Transisi Halus */
+    @keyframes pulse-fast {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .skeleton {
+      animation: pulse-fast 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      background-color: #e2e8f0;
+    }
+    .blob-shape {
+      border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- A. NAVBAR RESPONSIF (Menu Mobile hanya terbuka saat tombol diklik)    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        
+        <!-- Logo & Nama Sekolah -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
+          </div>
+          <div>
+            <span id="nav-school-name" class="block font-extrabold text-lg text-slate-900 leading-tight">Memuat Sekolah...</span>
+            <span class="block text-xs font-semibold text-brand-600 tracking-wide">CERDAS • BERKARAKTER • CERIA</span>
+          </div>
+        </a>
+
+        <!-- Menu Navigasi Desktop -->
+        <nav class="hidden md:flex items-center gap-7">
+          <a href="#beranda" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Beranda</a>
+          <a href="#profil" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Profil</a>
+          <a href="#guru" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Guru & Tendik</a>
+          <a href="#berita" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Berita</a>
+          <a href="#ekskul" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Ekskul</a>
+          <a href="#ppdb" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-slate-900 bg-sunshine-400 hover:bg-sunshine-500 shadow-md shadow-sunshine-400/30 hover:-translate-y-0.5 transition-all">
+            <span>Daftar PPDB</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </nav>
+
+        <!-- Tombol Toggle Menu Mobile -->
+        <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" aria-expanded="false"
+          class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-slate-700 bg-slate-100 hover:bg-brand-50 hover:text-brand-600 focus:outline-none transition-colors">
+          <svg id="icon-menu-open" class="w-6 h-6 block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropdown Menu Mobile (Tertutup secara default, hanya terbuka saat tombol diklik) -->
+    <div id="mobile-menu-panel" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <a href="#beranda" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Beranda</a>
+      <a href="#profil" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Profil & Sambutan</a>
+      <a href="#guru" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Guru & Tendik</a>
+      <a href="#berita" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Berita & Pengumuman</a>
+      <a href="#ekskul" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Ekstrakurikuler</a>
+      <div class="pt-2">
+        <a href="#ppdb" class="mobile-nav-link flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl text-base font-bold text-slate-900 bg-sunshine-400 hover:bg-sunshine-500 shadow-md">
+          <span>Daftar PPDB Sekarang</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- B. HERO SECTION                                                       -->
+  <!-- ===================================================================== -->
+  <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-amber-50/60 pt-12 pb-20 lg:pt-20 lg:pb-28">
+    <!-- Dekorasi Ceria -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-100/70 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 -left-24 w-72 h-72 bg-amber-100/80 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Konten Kiri -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100 text-brand-700 font-bold text-xs sm:text-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+            <span>Penerimaan Peserta Didik Baru (PPDB) <span id="hero-tahun-ajaran">2026/2027</span> Dibuka!</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+            Selamat Datang di <br class="hidden sm:inline">
+            <span id="hero-school-name" class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-emerald-500">
+              Sekolah Unggulan Ceria
+            </span>
+          </h1>
+
+          <p id="hero-tagline" class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Mencetak generasi cerdas, kreatif, berakhlak mulia, dan siap menghadapi tantangan masa depan dalam lingkungan belajar yang menyenangkan.
+          </p>
+
+          <!-- Tombol CTA -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#ppdb" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-extrabold text-white bg-brand-600 hover:bg-brand-700 shadow-lg shadow-brand-600/30 hover:-translate-y-0.5 transition-all">
+              <span>Daftar PPDB Online</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#profil" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 shadow-sm transition-all">
+              <span>Kenali Sekolah Kami</span>
+            </a>
+          </div>
+
+          <!-- Highlight Ringkas -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-brand-600">A</p>
+              <p class="text-xs sm:text-sm font-medium text-slate-500">Akreditasi Unggul</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600">100%</p>
+              <p class="text-xs sm:text-sm font-medium text-slate-500">Digital & Ramah Anak</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-amber-500">15+</p>
+              <p class="text-xs sm:text-sm font-medium text-slate-500">Ekskul & Klub Bakat</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ilustrasi / Banner Kanan -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <div class="absolute inset-0 bg-gradient-to-tr from-brand-500 to-sunshine-400 rounded-3xl rotate-3 opacity-20"></div>
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" 
+                 alt="Suasana Belajar Ceria di Sekolah" 
+                 class="relative rounded-3xl shadow-2xl object-cover w-full h-[360px] sm:h-[430px] border-4 border-white">
+            
+            <!-- Floating Badge -->
+            <div class="absolute -bottom-5 -left-4 sm:-left-6 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-extrabold text-xl">
+                ★
+              </div>
+              <div>
+                <p class="text-sm font-extrabold text-slate-900">Pendaftaran Mudah</p>
+                <p class="text-xs text-slate-500">Cukup 2 menit dari rumah</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- C. PROFIL & SAMBUTAN KEPALA SEKOLAH                                   -->
+  <!-- ===================================================================== -->
+  <section id="profil" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Tentang Kami</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Profil & Sambutan Kepala Sekolah</h2>
+      </div>
+
+      <!-- Loading Skeleton Profil -->
+      <div id="profil-skeleton" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-4 flex flex-col items-center">
+          <div class="w-60 h-60 rounded-3xl skeleton mb-4"></div>
+          <div class="w-44 h-5 rounded skeleton mb-2"></div>
+          <div class="w-32 h-4 rounded skeleton"></div>
+        </div>
+        <div class="lg:col-span-8 space-y-4">
+          <div class="w-3/4 h-7 rounded skeleton"></div>
+          <div class="w-full h-24 rounded-2xl skeleton"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div class="h-36 rounded-2xl skeleton"></div>
+            <div class="h-36 rounded-2xl skeleton"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Konten Dinamis Profil -->
+      <div id="profil-content" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Kartu Kepala Sekolah -->
+        <div class="lg:col-span-4 bg-gradient-to-b from-brand-50 to-white p-6 rounded-3xl border border-brand-100 text-center shadow-sm">
+          <img id="profil-foto-kepsek" 
+               src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" 
+               alt="Kepala Sekolah" 
+               class="w-52 h-52 mx-auto rounded-3xl object-cover shadow-md border-4 border-white mb-5">
+          <h3 id="profil-nama-kepsek" class="text-xl font-extrabold text-slate-900">Kepala Sekolah</h3>
+          <p class="text-sm font-semibold text-brand-600 mt-1">Kepala Sekolah</p>
+        </div>
+
+        <!-- Sambutan, Visi & Misi -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-100 relative">
+            <svg class="w-10 h-10 text-brand-200 absolute top-6 right-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+            <h4 class="text-lg font-extrabold text-slate-900 mb-3">Sambutan Kepala Sekolah</h4>
+            <p id="profil-sambutan" class="text-slate-600 leading-relaxed text-sm sm:text-base"></p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Kartu Visi -->
+            <div class="bg-amber-50/70 p-6 rounded-3xl border border-amber-100">
+              <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-bold mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">Visi Sekolah</h4>
+              <p id="profil-visi" class="text-slate-700 text-sm leading-relaxed"></p>
+            </div>
+
+            <!-- Kartu Misi -->
+            <div class="bg-emerald-50/70 p-6 rounded-3xl border border-emerald-100">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900 mb-2">Misi Sekolah</h4>
+              <ul id="profil-misi" class="text-slate-700 text-sm leading-relaxed space-y-1.5 list-disc list-inside"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- DIREKTORI GURU & TENAGA KEPENDIDIKAN (Dinamis dari Sheet)             -->
+  <!-- ===================================================================== -->
+  <section id="guru" class="py-16 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Pendidik Profesional</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Guru & Tenaga Kependidikan</h2>
+        </div>
+        <p class="text-sm text-slate-500 max-w-md">Dibimbing langsung oleh tenaga pendidik berpengalaman dan berdedikasi tinggi.</p>
+      </div>
+
+      <div id="guru-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Skeleton Loader Guru -->
+        <div class="bg-white p-5 rounded-3xl border border-slate-100 space-y-3">
+          <div class="w-24 h-24 rounded-full skeleton mx-auto"></div>
+          <div class="h-5 w-3/4 skeleton rounded mx-auto"></div>
+          <div class="h-4 w-1/2 skeleton rounded mx-auto"></div>
+        </div>
+        <div class="bg-white p-5 rounded-3xl border border-slate-100 space-y-3">
+          <div class="w-24 h-24 rounded-full skeleton mx-auto"></div>
+          <div class="h-5 w-3/4 skeleton rounded mx-auto"></div>
+          <div class="h-4 w-1/2 skeleton rounded mx-auto"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- D. BERITA & PENGUMUMAN TERBARU                                        -->
+  <!-- ===================================================================== -->
+  <section id="berita" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Informasi Terkini</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Berita & Pengumuman Terbaru</h2>
+        <p class="text-slate-500 mt-2 text-sm sm:text-base">Ikuti perkembangan kegiatan, prestasi siswa, dan jadwal penting sekolah.</p>
+      </div>
+
+      <!-- Grid Kartu Berita -->
+      <div id="berita-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Skeleton Loader Berita -->
+        <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-100 p-4 space-y-4">
+          <div class="h-48 w-full rounded-2xl skeleton"></div>
+          <div class="h-4 w-24 rounded skeleton"></div>
+          <div class="h-6 w-full rounded skeleton"></div>
+          <div class="h-16 w-full rounded skeleton"></div>
+        </div>
+        <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-100 p-4 space-y-4">
+          <div class="h-48 w-full rounded-2xl skeleton"></div>
+          <div class="h-4 w-24 rounded skeleton"></div>
+          <div class="h-6 w-full rounded skeleton"></div>
+          <div class="h-16 w-full rounded skeleton"></div>
+        </div>
+        <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-100 p-4 space-y-4">
+          <div class="h-48 w-full rounded-2xl skeleton"></div>
+          <div class="h-4 w-24 rounded skeleton"></div>
+          <div class="h-6 w-full rounded skeleton"></div>
+          <div class="h-16 w-full rounded skeleton"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- E. EKSTRAKURIKULER                                                    -->
+  <!-- ===================================================================== -->
+  <section id="ekskul" class="py-20 bg-gradient-to-b from-brand-50/60 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">Pengembangan Bakat</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Ekstrakurikuler Unggulan</h2>
+        <p class="text-slate-500 mt-2 text-sm sm:text-base">Salurkan hobi, kreativitas, dan jiwa kepemimpinanmu melalui beragam pilihan kegiatan positif.</p>
+      </div>
+
+      <!-- Grid Kartu Ekskul -->
+      <div id="ekskul-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Skeleton Loader Ekskul -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-100 space-y-4">
+          <div class="h-44 w-full rounded-2xl skeleton"></div>
+          <div class="h-6 w-2/3 rounded skeleton"></div>
+          <div class="h-14 w-full rounded skeleton"></div>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-slate-100 space-y-4">
+          <div class="h-44 w-full rounded-2xl skeleton"></div>
+          <div class="h-6 w-2/3 rounded skeleton"></div>
+          <div class="h-14 w-full rounded skeleton"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- F. FORMULIR PPDB ONLINE                                               -->
+  <!-- ===================================================================== -->
+  <section id="ppdb" class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-brand-600 via-brand-700 to-sky-800 rounded-[2.5rem] p-6 sm:p-12 shadow-2xl shadow-brand-600/20 text-white relative overflow-hidden">
+        
+        <!-- Aksen Dekoratif -->
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-sunshine-400/20 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <!-- Info Ajakan Kiri -->
+          <div class="lg:col-span-5 space-y-5">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-sunshine-400 text-slate-900 font-extrabold text-xs uppercase tracking-wider">
+              PPDB Online Gratis
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+              Bergabunglah Bersama Keluarga Besar Kami!
+            </h2>
+            <p class="text-brand-100 text-sm sm:text-base leading-relaxed">
+              Isi formulir pendaftaran di samping dengan data yang benar. Data Anda akan langsung tercatat di sistem database sekolah dan diverifikasi oleh panitia.
+            </p>
+            <div class="space-y-3 pt-2 text-sm text-brand-50">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-400 text-slate-900 flex items-center justify-center font-bold text-xs">✓</span>
+                <span>Proses pendaftaran cepat & transparan</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-400 text-slate-900 flex items-center justify-center font-bold text-xs">✓</span>
+                <span>Konfirmasi langsung melalui WhatsApp</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-400 text-slate-900 flex items-center justify-center font-bold text-xs">✓</span>
+                <span>Tersedia 4 jalur penerimaan resmi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Card Kanan -->
+          <div class="lg:col-span-7 bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Formulir Pendaftaran Siswa Baru</h3>
+            <p class="text-xs text-slate-500 mb-6">Semua kolom bertanda bintang (<span class="text-rose-500">*</span>) wajib diisi.</p>
+
+            <form id="ppdb-form" class="space-y-4">
+              <div>
+                <label for="nama_lengkap" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+                  Nama Lengkap Calon Siswa <span class="text-rose-500">*</span>
+                </label>
+                <input type="text" id="nama_lengkap" name="nama_lengkap" required placeholder="Contoh: Andi Muhammad Rizky"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 outline-none text-sm font-medium transition-all">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="nisn" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+                    NISN (10 Digit) <span class="text-rose-500">*</span>
+                  </label>
+                  <input type="text" id="nisn" name="nisn" required maxlength="10" pattern="\d{10}" placeholder="Contoh: 0098765432"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 outline-none text-sm font-medium transition-all">
+                </div>
+
+                <div>
+                  <label for="no_wa" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+                    Nomor WhatsApp Aktif <span class="text-rose-500">*</span>
+                  </label>
+                  <input type="tel" id="no_wa" name="no_wa" required placeholder="Contoh: 081234567890"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 outline-none text-sm font-medium transition-all">
+                </div>
+              </div>
+
+              <div>
+                <label for="asal_sekolah" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+                  Asal Sekolah (SMP/MTs) <span class="text-rose-500">*</span>
+                </label>
+                <input type="text" id="asal_sekolah" name="asal_sekolah" required placeholder="Contoh: SMP Negeri 1 Mamuju"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 outline-none text-sm font-medium transition-all">
+              </div>
+
+              <div>
+                <label for="jalur_pendaftaran" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+                  Pilihan Jalur Pendaftaran <span class="text-rose-500">*</span>
+                </label>
+                <select id="jalur_pendaftaran" name="jalur_pendaftaran" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 outline-none text-sm font-medium bg-white transition-all">
+                  <option value="" disabled selected>-- Pilih Jalur Pendaftaran --</option>
+                  <option value="Jalur Zonasi">Jalur Zonasi</option>
+                  <option value="Jalur Prestasi">Jalur Prestasi (Akademik / Non-Akademik)</option>
+                  <option value="Jalur Afirmasi">Jalur Afirmasi</option>
+                  <option value="Jalur Perpindahan Tugas Orang Tua">Jalur Perpindahan Tugas Orang Tua</option>
+                </select>
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" id="btn-submit-ppdb"
+                  class="w-full py-3.5 px-6 rounded-xl font-extrabold text-slate-900 bg-sunshine-400 hover:bg-sunshine-500 shadow-lg shadow-sunshine-400/30 flex items-center justify-center gap-2 transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+                  <span id="btn-submit-text">Kirim Formulir Pendaftaran</span>
+                  <svg id="btn-submit-spinner" class="hidden w-5 h-5 animate-spin text-slate-900" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- G. FOOTER & KONTAK                                                    -->
+  <!-- ===================================================================== -->
+  <footer class="bg-slate-900 text-slate-300 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
+        
+        <!-- Kolom 1: Identitas -->
+        <div class="space-y-4">
+          <h3 id="footer-school-name" class="text-xl font-extrabold text-white">SMA Negeri Ceria Nusantara</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Portal informasi akademik, kegiatan kesiswaan, serta layanan Penerimaan Peserta Didik Baru (PPDB) terpadu berbasis digital.
+          </p>
+        </div>
+
+        <!-- Kolom 2: Tautan Cepat -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white">Navigasi Cepat</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#beranda" class="hover:text-brand-400 transition-colors">Beranda</a></li>
+            <li><a href="#profil" class="hover:text-brand-400 transition-colors">Profil & Visi Misi</a></li>
+            <li><a href="#guru" class="hover:text-brand-400 transition-colors">Direktori Guru & Tendik</a></li>
+            <li><a href="#berita" class="hover:text-brand-400 transition-colors">Berita & Pengumuman</a></li>
+            <li><a href="#ppdb" class="hover:text-sunshine-400 font-semibold transition-colors">Formulir PPDB Online</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Kontak Resmi -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white">Hubungi Kami</h4>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span id="footer-alamat">Memuat alamat sekolah...</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span id="footer-telepon">Memuat telepon...</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span id="footer-email">Memuat email...</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 text-center text-xs text-slate-500">
+        &copy; <span id="footer-year">2026</span> <span id="footer-copyright-name" class="text-slate-300 font-semibold">Sekolah</span>. Hak Cipta Dilindungi Undang-Undang.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL POPUP DETAIL BERITA                                             -->
+  <!-- ===================================================================== -->
+  <div id="news-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 animate-fade-in">
+      <div class="relative">
+        <img id="modal-news-img" src="" alt="Gambar Berita" class="w-full h-64 sm:h-72 object-cover">
+        <button id="close-news-modal" type="button" aria-label="Tutup Modal"
+          class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/70 text-white hover:bg-slate-900 flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8 space-y-4">
+        <div class="flex items-center gap-3 text-xs font-bold">
+          <span id="modal-news-category" class="px-3 py-1 rounded-full bg-brand-100 text-brand-700">Kategori</span>
+          <span id="modal-news-date" class="text-slate-400">Tanggal</span>
+        </div>
+        <h3 id="modal-news-title" class="text-2xl font-extrabold text-slate-900 leading-snug">Judul Berita</h3>
+        <div id="modal-news-body" class="text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- H. NOTIFIKASI TOAST                                                   -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT UTAMA (Integrasi GAS, Drive Image Parser, Interaktivitas)   -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * KONFIGURASI URL WEB APP GOOGLE APPS SCRIPT
+     * - Jika Anda menjalankan file ini langsung dari URL Web App Google Apps Script, biarkan kosong ("").
+     * - Jika Anda meng-host file Index.html ini di luar GAS (misal GitHub Pages/Netlify), 
+     *   tempelkan URL Web App hasil deploy Code.gs ke dalam variabel GAS_WEB_APP_URL di bawah ini:
+     */
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyhfbvV7chvnRueqwy_HP7zrKW2RuECL7R6Nm0dRBNZuH0Wihe9K7Q9H-7Ho6zJ7IOr/exec";
+
+    // State global untuk menyimpan daftar berita agar dapat dibuka di modal
+    let allBeritaData = [];
+
+    /**
+     * Mengubah tautan berbagi Google Drive menjadi tautan gambar langsung (direct image)
+     * Mendukung format:
+     * - https://drive.google.com/file/d/FILE_ID/view?usp=sharing
+     * - https://drive.google.com/open?id=FILE_ID
+     * - https://drive.google.com/uc?id=FILE_ID
+     */
+    function formatDriveImage(url, fallbackUrl) {
+      const defaultImg = fallbackUrl || 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80';
+      if (!url || typeof url !== 'string') return defaultImg;
+      
+      const cleanUrl = url.trim();
+      if (!cleanUrl) return defaultImg;
+
+      // Deteksi ID file Google Drive
+      let fileId = null;
+      const matchFileD = cleanUrl.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      const matchIdParam = cleanUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+
+      if (matchFileD && matchFileD[1]) {
+        fileId = matchFileD[1];
+      } else if (cleanUrl.includes('drive.google.com') && matchIdParam && matchIdParam[1]) {
+        fileId = matchIdParam[1];
+      }
+
+      if (fileId) {
+        return `https://lh3.googleusercontent.com/d/${fileId}`;
+      }
+
+      return cleanUrl;
+    }
+
+    /**
+     * Menampilkan Notifikasi Toast yang informatif dan ceria
+     */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      const isSuccess = type === 'success';
+      const bgClass = isSuccess ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white';
+      const iconSvg = isSuccess
+        ? '<svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+        : '<svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+
+      toast.className = `${bgClass} pointer-events-auto flex items-start gap-3 p-4 rounded-2xl shadow-2xl transform transition-all duration-300 translate-y-4 opacity-0`;
+      toast.innerHTML = `
+        ${iconSvg}
+        <div class="text-sm font-semibold leading-snug flex-1">${message}</div>
+      `;
+
+      container.appendChild(toast);
+
+      // Animasi masuk
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      // Otomatis hilang setelah 5 detik
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 5000);
+    }
+
+    /**
+     * Pengaturan Menu Mobile (Hanya terbuka saat tombol diklik)
+     */
+    function initMobileMenu() {
+      const btn = document.getElementById('mobile-menu-btn');
+      const panel = document.getElementById('mobile-menu-panel');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+      const navLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMenu(forceClose = false) {
+        const isCurrentlyHidden = panel.classList.contains('hidden');
+        if (forceClose || !isCurrentlyHidden) {
+          panel.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+        } else {
+          panel.classList.remove('hidden');
+          iconOpen.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      btn.addEventListener('click', () => toggleMenu(false));
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => toggleMenu(true));
+      });
+    }
+
+    /**
+     * Memuat Data Awal dari Google Sheets (Profil, Guru, Berita, Ekskul)
+     */
+    function loadWebsiteData() {
+      // Cek apakah berjalan di dalam Google Apps Script atau menggunakan URL Web App eksternal
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(renderInitialData)
+          .withFailureHandler(handleLoadError)
+          .getInitialData();
+      } else if (GAS_WEB_APP_URL) {
+        fetch(`${GAS_WEB_APP_URL}?action=getInitialData`)
+          .then(res => res.json())
+          .then(renderInitialData)
+          .catch(handleLoadError);
+      } else {
+        handleLoadError({ message: 'Koneksi ke Google Apps Script belum terhubung. Pastikan sudah deploy Web App.' });
+      }
+    }
+
+    function handleLoadError(error) {
+      console.error('Error memuat data:', error);
+      showToast(error.message || 'Gagal memuat data dari Google Sheets.', 'error');
+    }
+
+    /**
+     * Merender seluruh data JSON ke elemen-elemen HTML
+     */
+    function renderInitialData(response) {
+      if (!response || !response.success) {
+        handleLoadError(response || { message: 'Data tidak valid.' });
+        return;
+      }
+
+      const { profil, berita, ekskul, guru } = response;
+
+      // 1. Render Data Profil & Kontak
+      const namaSekolah = profil.Nama_Sekolah || 'SMA Negeri Ceria Nusantara';
+      document.title = `${namaSekolah} - Website Resmi & PPDB`;
+      document.getElementById('nav-school-name').textContent = namaSekolah;
+      document.getElementById('hero-school-name').textContent = namaSekolah;
+      document.getElementById('footer-school-name').textContent = namaSekolah;
+      document.getElementById('footer-copyright-name').textContent = namaSekolah;
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+      if (profil.Tahun_Ajaran) {
+        document.getElementById('hero-tahun-ajaran').textContent = profil.Tahun_Ajaran;
+      }
+      if (profil.Tagline) {
+        document.getElementById('hero-tagline').textContent = profil.Tagline;
+      }
+
+      document.getElementById('profil-nama-kepsek').textContent = profil.Nama_Kepsek || 'Kepala Sekolah';
+      document.getElementById('profil-foto-kepsek').src = formatDriveImage(
+        profil.Foto_Kepsek,
+        'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80'
+      );
+      document.getElementById('profil-sambutan').textContent = profil.Sambutan_Kepsek || 'Selamat datang di website resmi sekolah kami.';
+      document.getElementById('profil-visi').textContent = profil.Visi || '-';
+
+      // Render Misi (dipisahkan oleh karakter '|' atau baris baru)
+      const misiContainer = document.getElementById('profil-misi');
+      misiContainer.innerHTML = '';
+      const misiRaw = profil.Misi || '-';
+      const misiItems = misiRaw.includes('|') ? misiRaw.split('|') : misiRaw.split('\n');
+      misiItems.forEach(item => {
+        const cleanItem = item.replace(/^\d+\.\s*/, '').trim();
+        if (cleanItem) {
+          const li = document.createElement('li');
+          li.textContent = cleanItem;
+          misiContainer.appendChild(li);
+        }
+      });
+
+      // Kontak Footer
+      document.getElementById('footer-alamat').textContent = profil.Alamat || 'Alamat belum diatur';
+      document.getElementById('footer-telepon').textContent = profil.Telepon || '-';
+      document.getElementById('footer-email').textContent = profil.Email || '-';
+
+      // Sembunyikan skeleton profil, tampilkan konten
+      document.getElementById('profil-skeleton').classList.add('hidden');
+      document.getElementById('profil-content').classList.remove('hidden');
+
+      // 2. Render Data Guru & Tendik
+      renderGuruList(guru || []);
+
+      // 3. Render Data Berita
+      allBeritaData = berita || [];
+      renderBeritaList(allBeritaData);
+
+      // 4. Render Data Ekskul
+      renderEkskulList(ekskul || []);
+    }
+
+    /**
+     * Merender Kartu Guru & Tendik
+     */
+    function renderGuruList(guruList) {
+      const container = document.getElementById('guru-grid');
+      if (!guruList.length) {
+        container.innerHTML = '<p class="col-span-full text-center text-slate-500 py-8">Belum ada data guru yang ditambahkan.</p>';
+        return;
+      }
+
+      container.innerHTML = guruList.map(g => {
+        const foto = formatDriveImage(g.fotoUrl, 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80');
+        return `
+          <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all text-center group">
+            <img src="${foto}" alt="${g.nama}" loading="lazy"
+              class="w-24 h-24 rounded-full object-cover mx-auto mb-4 border-4 border-brand-50 group-hover:border-brand-200 transition-colors">
+            <h3 class="font-extrabold text-slate-900 text-base leading-snug">${g.nama}</h3>
+            <p class="text-xs font-bold text-brand-600 mt-1">${g.jabatan || 'Tenaga Pendidik'}</p>
+            <div class="mt-3 pt-3 border-t border-slate-100 text-[11px] text-slate-500 space-y-0.5">
+              <p>Pendidikan: <span class="font-semibold text-slate-700">${g.pendidikan || '-'}</span></p>
+              ${g.nip ? `<p>NIP/NIY: ${g.nip}</p>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Merender Kartu Berita & Pengumuman
+     */
+    function renderBeritaList(beritaList) {
+      const container = document.getElementById('berita-grid');
+      if (!beritaList.length) {
+        container.innerHTML = '<p class="col-span-full text-center text-slate-500 py-8">Belum ada berita atau pengumuman terbaru.</p>';
+        return;
+      }
+
+      container.innerHTML = beritaList.map((item, idx) => {
+        const img = formatDriveImage(item.gambarUrl, 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80');
+        return `
+          <article class="bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col">
+            <div class="relative h-52 overflow-hidden bg-slate-100">
+              <img src="${img}" alt="${item.judul}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-extrabold bg-white/95 text-brand-700 shadow-sm">
+                ${item.kategori}
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="text-xs font-semibold text-slate-400 mb-2">${item.tanggal}</div>
+              <h3 class="text-lg font-extrabold text-slate-900 leading-snug mb-3 line-clamp-2">${item.judul}</h3>
+              <p class="text-sm text-slate-600 line-clamp-3 mb-5 flex-1">${item.ringkasan}</p>
+              <button type="button" onclick="openNewsModal(${idx})"
+                class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700 group">
+                <span>Baca Selengkapnya</span>
+                <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Membuka & Menutup Modal Detail Berita
+     */
+    function openNewsModal(index) {
+      const item = allBeritaData[index];
+      if (!item) return;
+
+      document.getElementById('modal-news-img').src = formatDriveImage(item.gambarUrl);
+      document.getElementById('modal-news-category').textContent = item.kategori;
+      document.getElementById('modal-news-date').textContent = item.tanggal;
+      document.getElementById('modal-news-title').textContent = item.judul;
+      document.getElementById('modal-news-body').textContent = item.ringkasan;
+
+      const modal = document.getElementById('news-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeNewsModal() {
+      const modal = document.getElementById('news-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    /**
+     * Merender Kartu Ekstrakurikuler
+     */
+    function renderEkskulList(ekskulList) {
+      const container = document.getElementById('ekskul-grid');
+      if (!ekskulList.length) {
+        container.innerHTML = '<p class="col-span-full text-center text-slate-500 py-8">Belum ada data ekstrakurikuler yang ditambahkan.</p>';
+        return;
+      }
+
+      container.innerHTML = ekskulList.map(eks => {
+        const img = formatDriveImage(eks.gambarUrl, 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80');
+        return `
+          <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm hover:shadow-lg transition-all flex flex-col">
+            <img src="${img}" alt="${eks.nama}" loading="lazy" class="w-full h-48 object-cover rounded-2xl mb-4 bg-slate-100">
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">${eks.nama}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4 flex-1">${eks.deskripsi}</p>
+            <div class="pt-3 border-t border-slate-100 space-y-1.5 text-xs">
+              <div class="flex items-center gap-2 text-slate-700 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Pembina: ${eks.pembina || '-'}</span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-500">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span>Jadwal: ${eks.jadwal || '-'}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Penanganan Pengiriman Formulir PPDB
+     */
+    function initPPDBForm() {
+      const form = document.getElementById('ppdb-form');
+      const btnSubmit = document.getElementById('btn-submit-ppdb');
+      const btnText = document.getElementById('btn-submit-text');
+      const btnSpinner = document.getElementById('btn-submit-spinner');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const formData = {
+          nama_lengkap: document.getElementById('nama_lengkap').value.trim(),
+          nisn: document.getElementById('nisn').value.trim(),
+          asal_sekolah: document.getElementById('asal_sekolah').value.trim(),
+          jalur_pendaftaran: document.getElementById('jalur_pendaftaran').value,
+          no_wa: document.getElementById('no_wa').value.trim()
+        };
+
+        // Ubah state tombol ke loading
+        btnSubmit.disabled = true;
+        btnText.textContent = 'Mengirim Pendaftaran...';
+        btnSpinner.classList.remove('hidden');
+
+        const onSuccess = (res) => {
+          btnSubmit.disabled = false;
+          btnText.textContent = 'Kirim Formulir Pendaftaran';
+          btnSpinner.classList.add('hidden');
+
+          if (res && res.success) {
+            showToast(res.message, 'success');
+            form.reset();
+          } else {
+            showToast((res && res.message) || 'Gagal mengirim formulir.', 'error');
+          }
+        };
+
+        const onFailure = (err) => {
+          btnSubmit.disabled = false;
+          btnText.textContent = 'Kirim Formulir Pendaftaran';
+          btnSpinner.classList.add('hidden');
+          showToast(err.message || 'Terjadi kesalahan jaringan saat mengirim data.', 'error');
+        };
+
+        // Kirim via google.script.run atau via fetch jika menggunakan GAS_WEB_APP_URL
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(onSuccess)
+            .withFailureHandler(onFailure)
+            .submitPPDB(formData);
+        } else if (GAS_WEB_APP_URL) {
+          fetch(GAS_WEB_APP_URL, {
+            method: 'POST',
+            body: JSON.stringify(formData)
+          })
+            .then(res => res.json())
+            .then(onSuccess)
+            .catch(onFailure);
+        } else {
+          onFailure({ message: 'Konfigurasi backend GAS belum ditemukan.' });
+        }
+      });
+    }
+
+    // Inisialisasi saat halaman selesai dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      initMobileMenu();
+      initPPDBForm();
+      loadWebsiteData();
+
+      // Event listener penutup modal berita
+      document.getElementById('close-news-modal').addEventListener('click', closeNewsModal);
+      document.getElementById('news-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'news-modal') closeNewsModal();
+      });
+    });
+  </script>
+</body>
+</html>
